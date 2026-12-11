@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes billets — EventPass</title>
+  <meta name="description" content="Retrouvez vos réservations EventPass, recherchez un billet par référence, imprimez-le ou annulez-le (simulation).">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tickets">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="EventPass — Accueil">
+        <img class="logo-img" src="assets/logo.png" alt="EventPass" width="217" height="178">
+      
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" data-page="home" href="index.html">Accueil</a></li>
+          <li class="has-sub">
+            <a class="nav-link" data-page="events" href="evenements.html">Événements <span class="caret" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></a>
+            <ul class="submenu" aria-label="Catégories d’événements">
+              <li><a href="evenements.html">Tous les événements</a></li>
+              <li><a href="evenements.html?cat=conference">Conférences &amp; business</a></li>
+              <li><a href="evenements.html?cat=festival">Culture &amp; spectacles</a></li>
+              <li><a href="evenements.html?cat=exposition">Salons &amp; expositions</a></li>
+              <li><a href="evenements.html?cat=concert">Concerts &amp; musique</a></li>
+              <li><a href="evenements.html?cat=atelier">Ateliers &amp; formations</a></li>
+              <li><a href="evenements.html?cat=competition">Compétitions &amp; sport</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" data-page="booking" href="reservation.html">Réservation</a></li>
+          <li><a class="nav-link" data-page="tickets" href="mes-billets.html">Mes billets <span class="nav-badge" id="nav-badge" hidden>0</span></a></li>
+          <li><a class="nav-link" data-page="contact" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" style="color:#ffb3d1">Mes billets</p>
+        <h1>Mes réservations</h1>
+        <p>Retrouvez vos billets, affichez-les avec leur QR code, imprimez-les ou annulez une réservation.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="stats" aria-label="Statistiques de vos réservations">
+        <div class="stat"><strong id="stat-bookings">0</strong><span>Réservations</span></div>
+        <div class="stat"><strong id="stat-tickets">0</strong><span>Billets</span></div>
+        <div class="stat"><strong id="stat-spent">0,00 TND</strong><span>Montant total (simulé)</span></div>
+      </div>
+
+      <div class="tickets-toolbar">
+        <div class="field">
+          <label for="ref-search">Rechercher par référence</label>
+          <input type="search" id="ref-search" placeholder="Ex. EP-7K3M9Q" autocomplete="off">
+        </div>
+        <a class="btn btn-primary" href="evenements.html">+ Réserver un événement</a>
+      </div>
+
+      <p class="muted" id="list-count" aria-live="polite" style="margin-bottom:1rem"></p>
+      <ul class="ticket-list" id="ticket-list"></ul>
+      <div id="empty-zone"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div class="footer-brand">
+          <img class="logo-img logo-img-footer" src="assets/logo.png" alt="EventPass" width="217" height="178">
+          <p>Découvrez les événements de Tunisie, réservez vos places et retrouvez vos billets numériques au même endroit.</p>
+          <p class="footer-note">Projet universitaire : les réservations sont simulées et enregistrées uniquement dans votre navigateur. Aucun paiement ni email réel.</p>
+          <button class="link-btn" id="reset-demo" type="button">Réinitialiser la démo</button>
+        </div>
+
+        <div class="footer-cols">
+          <nav aria-label="Catégories d’événements">
+            <h2>Événements</h2>
+            <ul>
+              <li><a href="evenements.html">Tous les événements</a></li>
+              <li><a href="evenements.html?cat=conference">Conférences &amp; business</a></li>
+              <li><a href="evenements.html?cat=festival">Culture &amp; spectacles</a></li>
+              <li><a href="evenements.html?cat=exposition">Salons &amp; expositions</a></li>
+              <li><a href="evenements.html?cat=concert">Concerts &amp; musique</a></li>
+              <li><a href="evenements.html?cat=atelier">Ateliers &amp; formations</a></li>
+              <li><a href="evenements.html?cat=competition">Compétitions &amp; sport</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Pages du site">
+            <h2>Plateforme</h2>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="reservation.html">Réservation</a></li>
+              <li><a href="mes-billets.html">Mes billets</a></li>
+              <li><a href="contact.html">Programme &amp; contact</a></li>
+              <li><a href="contact.html#faq-title">Questions fréquentes</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2>Contact</h2>
+            <ul class="footer-contact" aria-label="Coordonnées (fictives)">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>contact@eventpass.example</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Sousse, Tunisie</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lundi – vendredi, 9 h – 17 h</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tickets.js"></script>
+</body>
+</html>

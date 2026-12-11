@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservation — EventPass</title>
+  <meta name="description" content="Réservez vos places EventPass : choix de l'événement, catégorie de billet, quantité, code promotionnel et récapitulatif en TND (simulation).">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="booking">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="EventPass — Accueil">
+        <img class="logo-img" src="assets/logo.png" alt="EventPass" width="217" height="178">
+      
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" data-page="home" href="index.html">Accueil</a></li>
+          <li class="has-sub">
+            <a class="nav-link" data-page="events" href="evenements.html">Événements <span class="caret" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></a>
+            <ul class="submenu" aria-label="Catégories d’événements">
+              <li><a href="evenements.html">Tous les événements</a></li>
+              <li><a href="evenements.html?cat=conference">Conférences &amp; business</a></li>
+              <li><a href="evenements.html?cat=festival">Culture &amp; spectacles</a></li>
+              <li><a href="evenements.html?cat=exposition">Salons &amp; expositions</a></li>
+              <li><a href="evenements.html?cat=concert">Concerts &amp; musique</a></li>
+              <li><a href="evenements.html?cat=atelier">Ateliers &amp; formations</a></li>
+              <li><a href="evenements.html?cat=competition">Compétitions &amp; sport</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" data-page="booking" href="reservation.html">Réservation</a></li>
+          <li><a class="nav-link" data-page="tickets" href="mes-billets.html">Mes billets <span class="nav-badge" id="nav-badge" hidden>0</span></a></li>
+          <li><a class="nav-link" data-page="contact" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" style="color:#ffb3d1">Réservation</p>
+        <h1>Réservez vos places</h1>
+        <p>Choisissez votre événement, votre type de billet et vos coordonnées. Le total est calculé automatiquement en dinars tunisiens (TND).</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="data-notice" role="note"><strong>Réservation de démonstration :</strong> aucun paiement n’est effectué et aucun billet officiel n’est émis. Les tarifs et disponibilités affichés sont fictifs.</div>
+      <div class="booking-layout" id="booking-layout">
+        <form id="booking-form" novalidate>
+          <!-- 1. Événement -->
+          <section class="form-section" aria-labelledby="s1-title">
+            <h2 id="s1-title"><span class="step-no" aria-hidden="true">1</span> Événement</h2>
+            <div class="field">
+              <label for="event">Choisissez un événement <span class="req" aria-hidden="true">*</span></label>
+              <select id="event" required></select>
+            </div>
+            <div class="event-preview" id="event-preview" aria-live="polite"></div>
+          </section>
+
+          <!-- 2. Billets -->
+          <section class="form-section" aria-labelledby="s2-title">
+            <h2 id="s2-title"><span class="step-no" aria-hidden="true">2</span> Billets</h2>
+            <fieldset style="border:0;padding:0;margin:0 0 1.2rem">
+              <legend class="label" style="font-weight:700;font-size:.92rem;margin-bottom:.5rem;padding:0">Catégorie de billet</legend>
+              <div class="tiers" id="tiers"></div>
+            </fieldset>
+            <div class="field">
+              <label for="qty">Quantité (1 à 5)</label>
+              <div class="stepper">
+                <button type="button" id="qty-minus" aria-label="Diminuer la quantité">−</button>
+                <input type="number" id="qty" min="1" max="5" value="1" inputmode="numeric" aria-describedby="qty-hint">
+                <button type="button" id="qty-plus" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <p class="hint" id="qty-hint"></p>
+            </div>
+          </section>
+
+          <!-- 3. Participant -->
+          <section class="form-section" aria-labelledby="s3-title">
+            <h2 id="s3-title"><span class="step-no" aria-hidden="true">3</span> Coordonnées du participant</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="firstName">Prénom <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="firstName" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="lastName">Nom <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="lastName" autocomplete="family-name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" autocomplete="email" placeholder="nom@domaine.tn" required>
+              </div>
+              <div class="field">
+                <label for="phone">Téléphone (facultatif)</label>
+                <input type="tel" id="phone" autocomplete="tel" placeholder="22 123 456" aria-describedby="phone-hint">
+                <p class="hint" id="phone-hint">8 chiffres, avec ou sans +216.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Code promo -->
+          <section class="form-section" aria-labelledby="s4-title">
+            <h2 id="s4-title"><span class="step-no" aria-hidden="true">4</span> Code promotionnel</h2>
+            <div class="field">
+              <label for="promo">Vous avez un code ? (facultatif)</label>
+              <div class="promo-row">
+                <input type="text" id="promo" autocomplete="off" placeholder="Ex. EVENT10" aria-describedby="promo-msg">
+                <button class="btn btn-outline" type="button" id="promo-apply">Appliquer</button>
+              </div>
+              <p class="promo-msg" id="promo-msg" role="status"></p>
+              <p class="hint">Codes fictifs de démonstration : <strong>EVENT10</strong>, <strong>ETUDIANT15</strong>, <strong>WELCOME20</strong>.</p>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="field field-check">
+              <label class="check"><input type="checkbox" id="accept"> <span>Je comprends qu’il s’agit d’une <strong>simulation</strong> (aucun paiement réel) et j’accepte les conditions d’accès. <span class="req" aria-hidden="true">*</span></span></label>
+            </div>
+          </section>
+
+          <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">Confirmer la réservation</button>
+        </form>
+
+        <!-- Récapitulatif -->
+        <aside class="summary" aria-labelledby="sum-title">
+          <div class="summary-head">
+            <h2 id="sum-title">Récapitulatif</h2>
+            <p id="sum-event">—</p>
+          </div>
+          <div class="summary-body" aria-live="polite">
+            <dl style="margin:0">
+              <div class="sum-row"><dt>Date</dt><dd id="sum-date">—</dd></div>
+              <div class="sum-row"><dt>Catégorie</dt><dd id="sum-tier">—</dd></div>
+              <div class="sum-row"><dt>Quantité</dt><dd id="sum-qty">—</dd></div>
+              <div class="sum-row"><dt>Prix unitaire</dt><dd id="sum-unit">—</dd></div>
+              <div class="sum-row"><dt>Sous-total</dt><dd id="sum-sub">—</dd></div>
+              <div class="sum-row sum-discount" id="sum-disc-row" hidden><dt>Réduction</dt><dd id="sum-disc">—</dd></div>
+              <div class="sum-row"><dt>Places restantes</dt><dd id="sum-seats">—</dd></div>
+            </dl>
+            <div class="sum-total"><span>Total à payer</span><strong id="sum-total">0,00 TND</strong></div>
+            <p class="notice"><strong>Simulation :</strong> la confirmation ne déclenche aucun paiement bancaire réel.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Confirmation -->
+      <section class="success" id="success" tabindex="-1" aria-labelledby="success-title" hidden>
+        <div class="success-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg></div>
+        <h2 id="success-title">Réservation confirmée !</h2>
+        <p class="muted" id="success-text"></p>
+        <p class="eyebrow" style="margin:0">Référence de réservation</p>
+        <div class="success-ref" id="success-ref">EP-XXXXXX</div>
+        <p class="muted" id="success-detail"></p>
+        <div class="success-actions">
+          <a class="btn btn-primary btn-lg" id="success-ticket" href="mes-billets.html">Voir mon billet</a>
+          <a class="btn btn-outline btn-lg" href="reservation.html">Nouvelle réservation</a>
+          <a class="btn btn-outline btn-lg" href="evenements.html">Retour au catalogue</a>
+        </div>
+        <p class="notice" style="margin:1.5rem auto 0;max-width:520px">Simulation : aucun paiement n’a été effectué et aucun email n’a été envoyé.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div class="footer-brand">
+          <img class="logo-img logo-img-footer" src="assets/logo.png" alt="EventPass" width="217" height="178">
+          <p>Découvrez les événements de Tunisie, réservez vos places et retrouvez vos billets numériques au même endroit.</p>
+          <p class="footer-note">Projet universitaire : les réservations sont simulées et enregistrées uniquement dans votre navigateur. Aucun paiement ni email réel.</p>
+          <button class="link-btn" id="reset-demo" type="button">Réinitialiser la démo</button>
+        </div>
+
+        <div class="footer-cols">
+          <nav aria-label="Catégories d’événements">
+            <h2>Événements</h2>
+            <ul>
+              <li><a href="evenements.html">Tous les événements</a></li>
+              <li><a href="evenements.html?cat=conference">Conférences &amp; business</a></li>
+              <li><a href="evenements.html?cat=festival">Culture &amp; spectacles</a></li>
+              <li><a href="evenements.html?cat=exposition">Salons &amp; expositions</a></li>
+              <li><a href="evenements.html?cat=concert">Concerts &amp; musique</a></li>
+              <li><a href="evenements.html?cat=atelier">Ateliers &amp; formations</a></li>
+              <li><a href="evenements.html?cat=competition">Compétitions &amp; sport</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Pages du site">
+            <h2>Plateforme</h2>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="reservation.html">Réservation</a></li>
+              <li><a href="mes-billets.html">Mes billets</a></li>
+              <li><a href="contact.html">Programme &amp; contact</a></li>
+              <li><a href="contact.html#faq-title">Questions fréquentes</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2>Contact</h2>
+            <ul class="footer-contact" aria-label="Coordonnées (fictives)">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>contact@eventpass.example</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Sousse, Tunisie</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lundi – vendredi, 9 h – 17 h</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

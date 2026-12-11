@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Événements — EventPass</title>
+  <meta name="description" content="Catalogue des événements EventPass : recherchez, filtrez et triez conférences, salons, festivals et compétitions.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="events">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="EventPass — Accueil">
+        <img class="logo-img" src="assets/logo.png" alt="EventPass" width="217" height="178">
+      
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" data-page="home" href="index.html">Accueil</a></li>
+          <li class="has-sub">
+            <a class="nav-link" data-page="events" href="evenements.html">Événements <span class="caret" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></a>
+            <ul class="submenu" aria-label="Catégories d’événements">
+              <li><a href="evenements.html">Tous les événements</a></li>
+              <li><a href="evenements.html?cat=conference">Conférences &amp; business</a></li>
+              <li><a href="evenements.html?cat=festival">Culture &amp; spectacles</a></li>
+              <li><a href="evenements.html?cat=exposition">Salons &amp; expositions</a></li>
+              <li><a href="evenements.html?cat=concert">Concerts &amp; musique</a></li>
+              <li><a href="evenements.html?cat=atelier">Ateliers &amp; formations</a></li>
+              <li><a href="evenements.html?cat=competition">Compétitions &amp; sport</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" data-page="booking" href="reservation.html">Réservation</a></li>
+          <li><a class="nav-link" data-page="tickets" href="mes-billets.html">Mes billets <span class="nav-badge" id="nav-badge" hidden>0</span></a></li>
+          <li><a class="nav-link" data-page="contact" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" style="color:#ffb3d1">Catalogue</p>
+        <h1>Tous les événements</h1>
+        <p>Recherchez par mot-clé, affinez avec les filtres et ouvrez la fiche détaillée de chaque événement.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="data-notice" role="note"><strong>À propos des données :</strong> les événements réels indiquent leur source dans la fiche ; les événements fictifs sont signalés sur leur carte. Prix, capacités et places disponibles sont simulés et servent uniquement à tester la réservation.</div>
+      <div class="quick-filters" id="quick-filters" role="group" aria-label="Filtres rapides par période">
+        <button type="button" class="chip" data-period="" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-period="live" aria-pressed="false">En cours</button>
+        <button type="button" class="chip" data-period="week" aria-pressed="false">7 prochains jours</button>
+        <button type="button" class="chip" data-period="weekend" aria-pressed="false">Ce week-end</button>
+        <button type="button" class="chip" data-period="month" aria-pressed="false">Ce mois-ci</button>
+        <button type="button" class="chip" data-period="free" aria-pressed="false">Gratuit</button>
+      </div>
+      <form class="filters" id="filters" role="search" aria-label="Rechercher et filtrer les événements" novalidate>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="f-search">Recherche</label>
+            <input type="search" id="f-search" placeholder="Titre, ville, catégorie…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-cat">Catégorie</label>
+            <select id="f-cat"><option value="">Toutes</option></select>
+          </div>
+          <div class="field">
+            <label for="f-city">Ville</label>
+            <select id="f-city"><option value="">Toutes</option></select>
+          </div>
+          <div class="field">
+            <label for="f-date">À partir du</label>
+            <input type="date" id="f-date">
+          </div>
+          <div class="field">
+            <label for="f-price">Tarif</label>
+            <select id="f-price">
+              <option value="">Tous les tarifs</option>
+              <option value="free">Gratuit</option>
+              <option value="lt30">Moins de 30 TND</option>
+              <option value="30-80">30 à 80 TND</option>
+              <option value="gt80">Plus de 80 TND</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-row">
+          <label class="check"><input type="checkbox" id="f-hide"> Masquer les événements complets</label>
+          <button class="btn btn-outline btn-sm" type="button" id="f-reset">Réinitialiser les filtres <span class="filter-count" id="reset-count" hidden>0</span></button>
+        </div>
+      </form>
+
+      <div class="results-bar">
+        <h2 id="result-count" aria-live="polite">Chargement…</h2>
+        <div class="sort-field">
+          <label for="f-sort">Trier par</label>
+          <div class="field" style="min-width:210px">
+            <select id="f-sort">
+              <option value="date-asc">Date : la plus proche</option>
+              <option value="date-desc">Date : la plus lointaine</option>
+              <option value="price-asc">Prix : croissant</option>
+              <option value="price-desc">Prix : décroissant</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card">
+        <div class="footer-brand">
+          <img class="logo-img logo-img-footer" src="assets/logo.png" alt="EventPass" width="217" height="178">
+          <p>Découvrez les événements de Tunisie, réservez vos places et retrouvez vos billets numériques au même endroit.</p>
+          <p class="footer-note">Projet universitaire : les réservations sont simulées et enregistrées uniquement dans votre navigateur. Aucun paiement ni email réel.</p>
+          <button class="link-btn" id="reset-demo" type="button">Réinitialiser la démo</button>
+        </div>
+
+        <div class="footer-cols">
+          <nav aria-label="Catégories d’événements">
+            <h2>Événements</h2>
+            <ul>
+              <li><a href="evenements.html">Tous les événements</a></li>
+              <li><a href="evenements.html?cat=conference">Conférences &amp; business</a></li>
+              <li><a href="evenements.html?cat=festival">Culture &amp; spectacles</a></li>
+              <li><a href="evenements.html?cat=exposition">Salons &amp; expositions</a></li>
+              <li><a href="evenements.html?cat=concert">Concerts &amp; musique</a></li>
+              <li><a href="evenements.html?cat=atelier">Ateliers &amp; formations</a></li>
+              <li><a href="evenements.html?cat=competition">Compétitions &amp; sport</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Pages du site">
+            <h2>Plateforme</h2>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="reservation.html">Réservation</a></li>
+              <li><a href="mes-billets.html">Mes billets</a></li>
+              <li><a href="contact.html">Programme &amp; contact</a></li>
+              <li><a href="contact.html#faq-title">Questions fréquentes</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2>Contact</h2>
+            <ul class="footer-contact" aria-label="Coordonnées (fictives)">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>contact@eventpass.example</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Sousse, Tunisie</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lundi – vendredi, 9 h – 17 h</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

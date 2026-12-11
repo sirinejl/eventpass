@@ -1,0 +1,3358 @@
+/* =====================================================================
+ EventPass — Feuille de style principale (version commentée)
+ 1. Variables  2. Base  3. En-tête / navigation  4. Boutons & badges
+ 5. Accueil (carrousel, compte à rebours)  6. Cartes & grilles
+ 7. Pages internes & filtres  8. Modales  9. Formulaires & réservation
+ 10. Billets  11. Programme & FAQ  12. Toasts  Responsive
+ 14. Menu déroulant, galerie, titre animé  15. Thème clair + icônes
+ 16. Pied de page  13. Impression  Ajouts : cartes billetterie, filtres rapides
+ ===================================================================== */
+/* =====================================================================
+ 1. VARIABLES
+ Les variables CSS (--nom) sont définies une seule fois dans :root
+ puis réutilisées partout avec var(--nom).
+ ===================================================================== */
+
+ 
+:root {
+  /* Couleurs de fond et de texte */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #566074;
+  --line: #e3e6ef;
+  --nav: #0b1020;
+  /* Couleurs de marque */
+  --primary: #4f46e5;
+  --primary-dark: #4527d6;
+  --accent: #ec4899;
+  --warm: #ffb703;
+  /* Couleurs d'état : ok (vert), warn (orange), bad (rouge) + leur fond clair */
+  --ok: #0f7b4d;
+  --ok-bg: #e0f6ea;
+  --warn: #8a5300;
+  --warn-bg: #fff0d1;
+  --bad: #b42318;
+  --bad-bg: #fde8e6;
+  /* Arrondi, ombres et courbe d'animation communs */
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, .22);
+  --ease: cubic-bezier(.22, .8, .3, 1);
+}
+
+/* Catégories populaires
+. */
+[data-cat="conference"] {
+  --c1: #4338ca;
+  --c2: #8b5cf6;
+}
+
+[data-cat="festival"] {
+  --c1: #be185d;
+  --c2: #f97316;
+}
+
+[data-cat="atelier"] {
+  --c1: #0f766e;
+  --c2: #22c55e;
+}
+
+[data-cat="exposition"] {
+  --c1: #1d4ed8;
+  --c2: #0ea5e9;
+}
+
+[data-cat="concert"] {
+  --c1: #7e22ce;
+  --c2: #ec4899;
+}
+
+[data-cat="competition"] {
+  --c1: #b45309;
+  --c2: #f59e0b;
+}
+
+/* =====================================================================
+ 2. BASE
+ Règles générales : reset, typographie, classes utilitaires.
+ ===================================================================== */
+/* Le padding et la bordure sont inclus dans la largeur des éléments */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Défilement fluide quand on clique sur un lien d'ancre */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Style du corps de page : police, taille, interligne, couleurs */
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quand une modale est ouverte, on bloque le défilement de la page */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* L'attribut hidden cache toujours l'élément (même si un display est défini ailleurs) */
+[hidden] {
+  display: none !important;
+}
+
+/* Les images et SVG ne dépassent jamais leur conteneur */
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Titres : interligne serré, tailles fluides avec clamp(min, préféré, max) */
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  margin: 0 0 .5rem;
+  letter-spacing: -.01em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+/* Paragraphes, liens et listes */
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* Conteneur centré, largeur max 1160px avec 1rem de marge de chaque côté */
+.container {
+  width: min(1160px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* Classes utilitaires : texte grisé, texte centré */
+.muted {
+  color: var(--muted);
+}
+
+.center {
+  text-align: center;
+}
+
+/* Texte visible uniquement pour les lecteurs d'écran (accessibilité) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Lien « Aller au contenu » : caché hors écran, apparaît au focus clavier */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--warm);
+  color: #000;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: top .2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Contour visible pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--warm);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Petit texte en majuscules au-dessus des titres */
+.eyebrow {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 .35rem;
+}
+
+/* Section de page et en-tête de section (titre à gauche, action à droite) */
+.section {
+  padding: 4rem 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.section-head p {
+  margin: 0;
+}
+
+/* =====================================================================
+ 3. EN-TÊTE / NAVIGATION
+ ===================================================================== */
+/* En-tête collant en haut de page (sticky) avec effet de verre dépoli */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(11, 16, 32, .94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* Ligne interne : logo à gauche, menu à droite (flexbox) */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1rem;
+}
+
+/* Logo : lien en flex, texte dégradé via background-clip */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.logo b {
+  font-weight: 800;
+  background: linear-gradient(90deg, #a78bfa, #ff4d8d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo:hover {
+  color: #fff;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  transition: transform .3s var(--ease);
+}
+
+.logo:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Liste des liens du menu, en ligne */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  list-style: none;
+}
+
+/* Lien de navigation */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .9rem;
+  color: #cfd5ea;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+  border-radius: 10px;
+  transition: color .2s, background .2s;
+}
+
+/* Soulignement animé : pseudo-élément ::after qui passe de scaleX(0) à scaleX(1) */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  right: .9rem;
+  bottom: .2rem;
+  height: 2px;
+  background: linear-gradient(90deg, #a78bfa, #ff4d8d);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+
+/* Au survol ou sur la page courante : on affiche le soulignement */
+.nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-link[aria-current="page"] {
+  color: #fff;
+}
+
+/* Pastille du nombre de billets */
+.nav-badge {
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 .35rem;
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+.nav-badge[hidden] {
+  display: none;
+}
+
+/* Bouton burger (caché sur grand écran) : 3 traits */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform .3s, opacity .3s;
+}
+
+/* Burger ouvert (aria-expanded="true") : les 3 traits forment une croix */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =====================================================================
+ 4. BOUTONS & BADGES
+ ===================================================================== */
+/* Bouton de base : les variantes (.btn-primary, etc.) s'ajoutent à cette classe */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform .2s var(--ease), box-shadow .2s, background .2s, color .2s, border-color .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Tailles : petit et grand */
+.btn-sm {
+  padding: .45rem .85rem;
+  font-size: .9rem;
+  border-radius: 10px;
+}
+
+.btn-lg {
+  padding: .95rem 1.7rem;
+  font-size: 1.05rem;
+}
+
+/* Variante principale : dégradé et ombre colorée */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #8b3df5 55%, var(--accent));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(91, 61, 245, .35);
+}
+
+.btn-primary:hover {
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(91, 61, 245, .45);
+}
+
+/* Variante contour */
+.btn-outline {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #f3f0ff;
+}
+
+/* Variante transparente (sur fond sombre) */
+.btn-ghost {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .35);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+
+/* Variantes « danger » (annulation) */
+.btn-danger {
+  background: var(--bad);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #8f1c12;
+  color: #fff;
+}
+
+.btn-outline.danger:hover {
+  border-color: var(--bad);
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+
+/* Bouton désactivé */
+.btn:disabled,
+.btn[disabled] {
+  background: #e8eaf1;
+  color: #6b7386;
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Badge de base : petite pastille arrondie */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .22rem .65rem;
+  font-size: .75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Variantes de badge : catégorie, disponible, dernières places, complet, passé, démo */
+.badge-cat {
+  background: var(--c1, var(--primary));
+  color: #fff;
+}
+
+.badge-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-low {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge-full,
+.badge-past {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.badge-past {
+  background: #e8eaf1;
+  color: #475066;
+}
+
+.badge-demo {
+  background: #e8eaf1;
+  color: #475066;
+}
+
+/* =====================================================================
+ 5. ACCUEIL : CARROUSEL & COMPTE À REBOURS
+ ===================================================================== */
+/* Bannière d'accueil (fond sombre, rien ne déborde) */
+.hero {
+  position: relative;
+  background: var(--nav);
+  color: #fff;
+  overflow: hidden;
+}
+
+.carousel {
+  position: relative;
+}
+
+/* Piste du carrousel : toutes les diapositives alignées, le JS les décale avec translateX */
+.slides {
+  display: flex;
+  transition: transform .7s var(--ease);
+}
+
+/* Une diapositive : prend 100% de la largeur, fond en dégradé aux couleurs de la catégorie */
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: 520px;
+  padding: 4.5rem 0 7.5rem;
+  background: radial-gradient(700px 380px at 85% 25%, rgba(255, 255, 255, .22), transparent 70%), linear-gradient(110deg, #0b1020 0%, #0b1020 28%, var(--c1) 100%);
+}
+
+/* Photo de fond : occupe la droite (inset) et s'efface vers la gauche (mask-image) */
+.slide-photo {
+  position: absolute;
+  inset: 0 0 0 42%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  opacity: .62;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+}
+
+/* Voile sombre par-dessus la photo pour garder le texte lisible */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0b1020 0%, rgba(11,16,32,.88) 43%, rgba(11,16,32,.2) 100%);
+}
+
+/* Contenu de la diapositive */
+.slide-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Première définition de .slide-art (masquée), redéfinie plus bas : la dernière gagne */
+.slide-art {
+  display: none;
+}
+
+/* Textes de la diapositive : badge, titre, paragraphe */
+.slide-text .badge {
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+
+.slide-text h2 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-bottom: .8rem;
+}
+
+.slide-text p {
+  font-size: 1.1rem;
+  max-width: 520px;
+  color: #e5e9f8;
+}
+
+/* voir les détails */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .22);
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+/* Deuxième définition de .slide-art : elle remplace la première (display: grid) */
+.slide-art {
+  display: grid;
+  place-items: center;
+}
+
+/* mouzika */
+.slide-art span {
+  display: grid;
+  place-items: center;
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+  font-size: clamp(5rem, 12vw, 8.5rem);
+  border-radius: 36% 64% 58% 42% / 42% 40% 60% 58%;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .25);
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Animation : la forme monte de 14px et tourne légèrement à mi-parcours */
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+/* fléche */
+.carousel-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4.2rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.car-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.car-btn:hover {
+  background: rgba(255, 255, 255, .25);
+  transform: scale(1.06);
+}
+
+/* Points de navigation : le point actif s'allonge (12px vers 34px) */
+.dots {
+  display: flex;
+  gap: .5rem;
+  margin-inline: .5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, .4);
+  transition: width .3s var(--ease), background .3s;
+}
+
+.dot[aria-current="true"] {
+  width: 34px;
+  background: #fff;
+}
+
+/* Carte du compte à rebours : marge négative pour chevaucher la bannière */
+.countdown-wrap {
+  position: relative;
+  z-index: 5;
+  margin-top: -3.2rem;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.countdown h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+/* Les 4 cases jours / heures / minutes / secondes */
+.cd-timer {
+  display: flex;
+  gap: .6rem;
+}
+
+.cd-box {
+  min-width: 74px;
+  text-align: center;
+  padding: .6rem .4rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #1a1f3a, #0b1020);
+  color: #fff;
+}
+
+/* tabular-nums : chiffres de même largeur, pour que le chrono ne « tremble » pas */
+.cd-box span {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.cd-box small {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #b9c1dd;
+}
+
+/* =====================================================================
+ 6. CARTES & GRILLES
+ ===================================================================== */
+/* Grille responsive : autant de colonnes que possible, 270px minimum chacune */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.4rem;
+}
+
+/* Carte : colonne en flex, se soulève au survol */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Zone image de la carte (dégradé de catégorie si pas de photo) */
+.card-cover {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .55s var(--ease);
+}
+
+.card:hover .card-cover img {
+  transform: scale(1.055);
+}
+
+.card-image-label {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  z-index: 1;
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(15,23,42,.62);
+  font-size: .68rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.card-cover::after {
+  content: none;
+}
+
+/* Icône centrale et badges positionnés en haut de l'image */
+.card-emoji {
+  font-size: 3.4rem;
+  transition: transform .4s var(--ease);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25));
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover .card-emoji {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+.card-badges {
+  position: absolute;
+  top: .8rem;
+  left: .8rem;
+  right: .8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  z-index: 2;
+}
+
+/* Corps de la carte : margin-top:auto du pied le pousse vers le bas (cartes alignées) */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.card-title {
+  font-size: 1.12rem;
+  margin-bottom: .6rem;
+}
+
+.card-meta {
+  list-style: none;
+  display: grid;
+  gap: .25rem;
+  color: var(--muted);
+  font-size: .92rem;
+  margin-bottom: 1rem;
+}
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--line);
+}
+
+.card-price {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.card-price small {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: .4rem;
+}
+
+/* Carte de catégorie : fond dégradé et cercle décoratif en ::after */
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: #fff;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  transition: transform .3s var(--ease), box-shadow .3s;
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+}
+
+.cat-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+}
+
+.cat-card::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+}
+
+.cat-icon {
+  font-size: 2.4rem;
+}
+
+.cat-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cat-card p {
+  margin: 0;
+  font-size: .92rem;
+  opacity: .95;
+}
+
+.cat-count {
+  margin-top: auto;
+  font-weight: 800;
+  font-size: .9rem;
+  background: rgba(0, 0, 0, .28);
+  padding: .25rem .7rem;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+/* Avantages et modalités d’accès
+ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #efeaff;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature h3 {
+  margin-bottom: .3rem;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Bloc « modalités d'accès » : deux panneaux côte à côte */
+.access {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+}
+
+/* Comment accéder à un événement ? */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 1rem;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: .9rem;
+  align-items: start;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 800;
+}
+
+.steps strong {
+  display: block;
+}
+
+.steps span {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* À savoir avant de venir */
+.checklist {
+  list-style: none;
+  display: grid;
+  gap: .6rem;
+}
+
+.checklist li {
+  padding-left: 1.7rem;
+  position: relative;
+  color: var(--muted);
+}
+
+.checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+  font-weight: 800;
+}
+
+/* À savoir avant de venir
+ */
+.notice {
+  background: #fff8e6;
+  border: 1px solid #f3d98b;
+  color: #5c4200;
+  padding: .85rem 1.1rem;
+  border-radius: 12px;
+  font-size: .92rem;
+}
+
+.notice strong {
+  color: #3f2d00;
+}
+
+/* Prêt à vivre votre prochain événement ?
+ */
+.cta {
+  background: linear-gradient(135deg, #1b1250, #5b3df5 60%, #ff4d8d);
+  color: #fff;
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.cta p {
+  color: #e9e5ff;
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+}
+
+/* =====================================================================
+ 7. PAGES INTERNES & FILTRES
+ ===================================================================== */
+/* Bannière des pages internes */
+.page-hero {
+  background: radial-gradient(600px 260px at 90% 0%, rgba(255, 77, 141, .35), transparent 70%), linear-gradient(120deg, #0b1020, #231a63);
+  color: #fff;
+  padding: 3rem 0 4.5rem;
+}
+
+.page-hero p {
+  color: #d8dcf3;
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Le contenu remonte sur la bannière (marge négative) */
+.page-body {
+  margin-top: -2.5rem;
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Page sans carte blanche en tête (Programme & contact) : pas de chevauchement */
+.page-body-flat {
+  margin-top: 0;
+  padding-top: 3rem;
+}
+
+/* Panneau de filtres : grille de 5 colonnes (la recherche est 2 fois plus large) */
+.filters {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: .9rem;
+}
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Case à cocher : accent-color colore la case avec la couleur principale */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+}
+
+/* Barre de résultats et tri */
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.6rem 0 1.2rem;
+}
+
+.results-bar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.sort-field {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.sort-field label {
+  font-weight: 600;
+  font-size: .92rem;
+}
+
+/* Compteur de filtres actifs sur le bouton « Réinitialiser » */
+.filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  margin-left: .35rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999px;
+  font-size: .75rem;
+  padding: 0 .3rem;
+}
+
+.filter-count[hidden] {
+  display: none;
+}
+
+/* Message « aucun résultat » (bordure pointillée) */
+.empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  background: var(--surface);
+  border: 2px dashed var(--line);
+  border-radius: 20px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: .5rem;
+}
+
+.empty p {
+  color: var(--muted);
+}
+
+.grid .empty {
+  grid-column: 1 / -1;
+}
+
+/* =====================================================================
+ 8. MODALES
+ ===================================================================== */
+/* Fond sombre plein écran, modale centrée avec grid + place-items */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(7, 10, 24, .65);
+  backdrop-filter: blur(3px);
+  animation: fade .2s ease;
+}
+
+/* Fenêtre modale : largeur limitée, défilement interne si trop haute */
+.modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  animation: pop .3s var(--ease);
+}
+
+.modal-wide {
+  width: min(820px, 100%);
+}
+
+.modal-sm {
+  width: min(440px, 100%);
+}
+
+/* Bouton de fermeture rond, tourne de 90° au survol */
+.modal-close {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(15, 23, 42, .75);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.modal-close:hover {
+  background: #000;
+  transform: rotate(90deg);
+}
+
+/* Animations d'ouverture : apparition en fondu et petit effet de « pop » */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.97);
+  }
+}
+
+/* Modale de confirmation (annulation) */
+.confirm {
+  padding: 2rem 1.75rem 1.5rem;
+}
+
+.confirm-title {
+  padding-right: 2rem;
+}
+
+.confirm p {
+  color: var(--muted);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.4rem;
+}
+
+/* Fiche détaillée d'un événement : image de couverture */
+.detail-cover {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-cover span {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(15,23,42,.68);
+  font-size: .75rem;
+}
+
+/* Avertissements et sources (événement fictif, lien source, bandeau d'information) */
+.demo-disclaimer {
+  margin: .9rem 0;
+  padding: .8rem 1rem;
+  border-left: 3px solid #d97706;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-size: .9rem;
+}
+
+.source-note {
+  color: var(--muted);
+  margin-bottom: .45rem;
+}
+
+.source-link {
+  display: inline-flex;
+  gap: .35rem;
+  font-weight: 700;
+}
+
+.data-notice {
+  margin: 1rem auto;
+  padding: .85rem 1rem;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: .9rem;
+}
+
+/* Contenu de la fiche : badges, informations clés, programme, conditions */
+.detail-content {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: .8rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .8rem;
+  margin: 1.2rem 0;
+}
+
+.detail-meta div {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: .75rem 1rem;
+}
+
+.detail-meta dt {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.detail-meta dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.detail-content h3 {
+  margin-top: 1.4rem;
+}
+
+.program-list {
+  list-style: none;
+  display: grid;
+  gap: .5rem;
+}
+
+.program-list li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: .8rem;
+  padding-left: .8rem;
+  border-left: 3px solid var(--c1);
+}
+
+.program-list time {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.conditions {
+  display: grid;
+  gap: .4rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+/* Jauge de remplissage des places */
+.meter {
+  height: 8px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: .35rem;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: inherit;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.6rem;
+}
+
+/* =====================================================================
+ 9. FORMULAIRES & RÉSERVATION
+ ===================================================================== */
+/* Champ de formulaire : label + input + message d'erreur en colonne */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.field label,
+.field .label {
+  font-weight: 700;
+  font-size: .92rem;
+}
+
+.req {
+  color: var(--bad);
+}
+
+/* Style commun de tous les champs de saisie */
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="search"],
+.field input[type="date"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: .72rem .9rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* États : survol et focus (anneau violet via box-shadow) */
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #c5cbe0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(91, 61, 245, .18);
+}
+
+/* Validation : le JS ajoute la classe « invalid », le CSS affiche l'erreur en rouge */
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: var(--bad);
+  background: #fff8f7;
+}
+
+.error-msg {
+  display: none;
+  margin: 0;
+  color: var(--bad);
+  font-size: .87rem;
+  font-weight: 600;
+}
+
+.field.invalid .error-msg {
+  display: block;
+}
+
+.error-msg::before {
+  content: "⚠️ ";
+}
+
+.hint {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* Case à cocher des conditions */
+.field-check {
+  flex-direction: column;
+}
+
+.field-check .check {
+  font-weight: 500;
+  align-items: flex-start;
+}
+
+.field-check .check input {
+  margin-top: .25rem;
+  flex: none;
+}
+
+/* Grille du formulaire : 2 colonnes, « .full » occupe toute la largeur */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+/* Section numérotée du formulaire */
+.form-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-section > h2 {
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1.1rem;
+}
+
+.step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: .9rem;
+}
+
+/* Mise en page réservation : formulaire à gauche, récapitulatif de 370px à droite */
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+/* Aperçu de l'événement choisi */
+.event-preview {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: .8rem;
+  background: var(--bg);
+  border-radius: 14px;
+}
+
+.event-preview .thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.event-preview p {
+  margin: 0;
+}
+
+.event-preview .ep-title {
+  font-weight: 800;
+}
+
+.event-preview .ep-meta {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Choix du tarif : 3 cartes. Le bouton radio est invisible mais couvre toute la carte */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .8rem;
+}
+
+.tier {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.tier input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tier-body {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  height: 100%;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
+}
+
+.tier:hover .tier-body {
+  border-color: #b9a9ff;
+  transform: translateY(-2px);
+}
+
+/* Tarif choisi : le sélecteur « + » (frère adjacent) stylise la carte sans JavaScript */
+.tier input:checked + .tier-body {
+  border-color: var(--primary);
+  background: #f3f0ff;
+  box-shadow: 0 0 0 4px rgba(91, 61, 245, .14);
+}
+
+.tier input:focus-visible + .tier-body {
+  outline: 3px solid var(--warm);
+  outline-offset: 2px;
+}
+
+.tier-price {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--primary-dark);
+}
+
+.tier small {
+  color: var(--muted);
+}
+
+.tier.is-disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.tier.is-disabled .tier-body {
+  background: var(--bg);
+}
+
+/* Sélecteur de quantité (− 1 +) */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  width: fit-content;
+}
+
+.stepper button {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: var(--bg);
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: #e4dfff;
+}
+
+.stepper button:disabled {
+  color: #9aa1b5;
+  cursor: not-allowed;
+}
+
+.field .stepper input {
+  width: 64px;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  font-weight: 800;
+  padding: .5rem 0;
+  -moz-appearance: textfield;
+}
+
+/* Retire les petites flèches natives du champ nombre */
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Code promo : champ + bouton en ligne, message coloré selon le résultat */
+.promo-row {
+  display: flex;
+  gap: .6rem;
+}
+
+.promo-row input {
+  flex: 1;
+  text-transform: uppercase;
+}
+
+.promo-msg {
+  margin: .4rem 0 0;
+  font-size: .9rem;
+  font-weight: 600;
+  min-height: 1.3em;
+}
+
+.promo-msg.ok {
+  color: var(--ok);
+}
+
+.promo-msg.bad {
+  color: var(--bad);
+}
+
+.promo-msg.warn {
+  color: var(--warn);
+}
+
+/* Récapitulatif : reste visible pendant le défilement (sticky) */
+.summary {
+  position: sticky;
+  top: 90px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.summary-head {
+  padding: 1.2rem 1.4rem;
+  background: linear-gradient(135deg, #0b1020, #2a1d7a);
+  color: #fff;
+}
+
+.summary-head h2 {
+  font-size: 1.1rem;
+  margin: 0 0 .15rem;
+}
+
+.summary-head p {
+  margin: 0;
+  color: #cfd5ea;
+  font-size: .9rem;
+}
+
+.summary-body {
+  padding: 1.2rem 1.4rem 1.4rem;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: .95rem;
+}
+
+.sum-row dt {
+  color: var(--muted);
+}
+
+.sum-row dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.sum-discount dd {
+  color: var(--ok);
+}
+
+.sum-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1rem 0;
+}
+
+.sum-total strong {
+  font-size: 1.9rem;
+  letter-spacing: -.02em;
+}
+
+.summary .btn {
+  width: 100%;
+}
+
+.summary .notice {
+  margin-top: 1rem;
+  font-size: .85rem;
+}
+
+/* Écran de confirmation de réservation */
+.success {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 2.5rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.success[hidden] {
+  display: none;
+}
+
+.success-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--ok-bg);
+  font-size: 2.6rem;
+  animation: pop .5s var(--ease);
+}
+
+.success-ref {
+  display: inline-block;
+  margin: .5rem 0 1rem;
+  padding: .6rem 1.4rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  border: 2px dashed var(--primary);
+  border-radius: 14px;
+  color: var(--primary-dark);
+  background: #f3f0ff;
+}
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 1.4rem;
+}
+
+/* =====================================================================
+ 10. BILLETS
+ ===================================================================== */
+/* Statistiques : 3 cartes en grille */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.3rem;
+  box-shadow: var(--shadow);
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+/* Barre d'outils : recherche par référence + bouton de réservation */
+.tickets-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.6rem 0 1.2rem;
+}
+
+.tickets-toolbar .field {
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+/* Liste des réservations : chaque ligne = bande colorée | infos | actions */
+.ticket-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.ticket-card {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.ticket-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.tc-band {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: linear-gradient(160deg, var(--c1), var(--c2));
+}
+
+.tc-main {
+  padding: 1rem 1.2rem;
+  min-width: 0;
+}
+
+.tc-ref {
+  margin: 0 0 .15rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  color: var(--primary-dark);
+  font-size: .85rem;
+}
+
+.tc-main h3 {
+  margin-bottom: .4rem;
+}
+
+.tc-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.1rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.tc-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: .7rem;
+  padding: 1rem 1.2rem;
+  border-left: 2px dashed var(--line);
+}
+
+.tc-total {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.tc-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Billet numérique (affiché dans la modale) */
+.ticket {
+  position: relative;
+  background: #fff;
+  color: #0f172a;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+/* En-tête du billet : print-color-adjust force l'impression des couleurs de fond */
+.ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 4rem 1rem 1.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.ticket-brand {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.ticket-brand b {
+  font-weight: 800;
+}
+
+.ticket-kind {
+  font-weight: 800;
+  background: rgba(0, 0, 0, .28);
+  padding: .25rem .8rem;
+  border-radius: 999px;
+  font-size: .85rem;
+}
+
+/* Corps du billet : infos à gauche, souche avec QR code (210px) à droite */
+.ticket-main {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+}
+
+.ticket-info {
+  padding: 1.4rem 1.5rem;
+}
+
+.ticket-cat {
+  margin: 0 0 .2rem;
+  font-weight: 700;
+  color: var(--c1);
+}
+
+.ticket-title {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .8rem 1.2rem;
+  margin: 0;
+}
+
+.ticket-grid dt {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: #566074;
+}
+
+.ticket-grid dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Souche du billet : ligne de découpe en pointillés */
+.ticket-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  padding: 1.2rem;
+  border-left: 2px dashed #c5cbe0;
+  text-align: center;
+}
+
+/* Encoches rondes en haut et en bas de la ligne de découpe (pseudo-éléments) */
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.ticket-stub::before {
+  top: -12px;
+}
+
+.ticket-stub::after {
+  bottom: -12px;
+}
+
+/* QR code et références */
+.qr {
+  width: 150px;
+  height: 150px;
+}
+
+.qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-fallback {
+  font-size: .85rem;
+  color: #566074;
+}
+
+.ticket-ref-label {
+  margin: .4rem 0 0;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #566074;
+}
+
+.ticket-ref {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: .1em;
+  font-size: 1.05rem;
+}
+
+.ticket-foot {
+  padding: .8rem 1.5rem;
+  background: #f3f4fa;
+  font-size: .8rem;
+  color: #566074;
+  text-align: center;
+  border-top: 1px solid #e3e6ef;
+}
+
+.ticket-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+/* =====================================================================
+ 11. PROGRAMME & FAQ
+ ===================================================================== */
+/* Deux colonnes : FAQ à gauche, contact à droite */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+/* Programme regroupé par mois */
+.month-group {
+  margin-bottom: 1.8rem;
+}
+
+.month-group h3 {
+  font-size: 1.05rem;
+  text-transform: capitalize;
+  color: var(--primary-dark);
+  padding-bottom: .4rem;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: .8rem;
+}
+
+.program-items {
+  list-style: none;
+  display: grid;
+  gap: .7rem;
+}
+
+/* Ligne d'événement : date | titre | infos. Elle glisse de 4px vers la droite au survol */
+.program-item {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: .8rem 1rem;
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+
+.program-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow);
+}
+
+.date-block {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: .35rem 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--c1), var(--c2));
+  line-height: 1.1;
+}
+
+.d-day {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.d-mon {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.program-main h4 {
+  margin: 0 0 .15rem;
+  font-size: 1.02rem;
+}
+
+.program-main p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.program-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .4rem;
+}
+
+.program-side .row {
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* FAQ (accordéon) */
+.faq {
+  display: grid;
+  gap: .7rem;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Bouton de question : le « + » est créé en ::after */
+.faq-q {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background .2s;
+}
+
+.faq-q:hover {
+  background: #f6f3ff;
+}
+
+.faq-q::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #efeaff;
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+  transition: transform .3s var(--ease), background .3s;
+}
+
+/* Question ouverte : le « + » pivote de 45° et devient « × » */
+.faq-item.open .faq-q::after {
+  transform: rotate(45deg);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Réponse : grid-template-rows passe de 0fr à 1fr, ce qui anime la hauteur */
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .35s var(--ease), visibility .35s;
+}
+
+.faq-item.open .faq-a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-a > div {
+  overflow: hidden;
+}
+
+.faq-a p {
+  margin: 0;
+  padding: 0 1.2rem 1.1rem;
+  color: var(--muted);
+}
+
+/* Formulaire de contact : boîte, compteur de caractères, coordonnées, message de succès */
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+}
+
+.counter {
+  text-align: right;
+  font-size: .82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contact-info {
+  list-style: none;
+  display: grid;
+  gap: .5rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.confirm-box {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--ok-bg);
+  color: #08532f;
+  border: 1px solid #a8e3c3;
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.confirm-box[hidden] {
+  display: none;
+}
+
+.confirm-box p {
+  margin: 0;
+}
+
+.confirm-box strong {
+  display: block;
+}
+
+/* =====================================================================
+ 12. TOASTS (notifications)
+ ===================================================================== */
+/* Conteneur fixé en bas à droite de l'écran */
+.toast-wrap {
+  position: fixed;
+  z-index: 300;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: .6rem;
+  width: min(380px, calc(100% - 2rem));
+}
+
+/* Notification : glisse depuis la droite (animation slide-in) */
+.toast {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  padding: .9rem 1.1rem;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  animation: slide-in .35s var(--ease);
+}
+
+/* Couleur de la bordure gauche selon le type : succès, erreur, information */
+.toast-ok {
+  border-left: 5px solid #34d399;
+}
+
+.toast-bad {
+  border-left: 5px solid #f87171;
+}
+
+.toast-info {
+  border-left: 5px solid #818cf8;
+}
+
+/* Classe ajoutée par le JS pour la sortie (fondu + glissement) */
+.toast.leaving {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: .3s;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+/* =====================================================================
+ RESPONSIVE (media queries)
+ Les règles s'appliquent quand la largeur de l'écran est inférieure à la valeur.
+ ===================================================================== */
+/* Tablette large (≤ 1020px) : filtres sur 2 colonnes, réservation et colonnes empilées */
+@media (max-width: 1020px) {
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filters-grid .field:first-child {
+    grid-column: 1 / -1;
+  }
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    position: static;
+  }
+  .two-col,
+  .access {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablette (≤ 820px) : menu burger, carrousel et billet compacts */
+@media (max-width: 820px) {
+  /* Le bouton burger apparaît et le menu devient un panneau déroulant */
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .main-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--nav);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    display: none;
+    padding: .5rem 1rem 1rem;
+  }
+  .main-nav.open {
+    display: block;
+    animation: fade .2s ease;
+  }
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-link {
+    padding: .85rem 1rem;
+  }
+  .nav-link::after {
+    left: 1rem;
+    right: auto;
+    width: 40px;
+  }
+  /* Carrousel et compte à rebours */
+  .slide {
+    min-height: 0;
+    padding: 3rem 0 8rem;
+  }
+  .slide-inner {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .slide-art {
+    order: -1;
+    justify-content: start;
+  }
+  .slide-art span {
+    width: 120px;
+    font-size: 3.6rem;
+  }
+  .countdown {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .cd-timer {
+    justify-content: center;
+  }
+  /* Billet : la souche passe sous les infos, les encoches changent de place */
+  .ticket-main {
+    grid-template-columns: 1fr;
+  }
+  .ticket-stub {
+    border-left: 0;
+    border-top: 2px dashed #c5cbe0;
+  }
+  .ticket-stub::before,
+  .ticket-stub::after {
+    top: -12px;
+    bottom: auto;
+  }
+  .ticket-stub::before {
+    left: -12px;
+  }
+  .ticket-stub::after {
+    left: auto;
+    right: -12px;
+  }
+}
+
+/* Mobile (≤ 640px) : tout passe sur une seule colonne */
+@media (max-width: 640px) {
+  .section {
+    padding: 3rem 0;
+  }
+  .filters-grid,
+  .form-grid,
+  .tiers,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .ticket-card {
+    grid-template-columns: 1fr;
+  }
+  .tc-band {
+    padding: .6rem;
+    justify-content: start;
+    padding-left: 1.2rem;
+  }
+  .tc-side {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 0;
+    border-top: 2px dashed var(--line);
+  }
+  .program-item {
+    grid-template-columns: 56px 1fr;
+  }
+  .program-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .program-side .row {
+    justify-content: flex-start;
+  }
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+  .promo-row {
+    flex-direction: column;
+  }
+  .cd-box {
+    min-width: 64px;
+  }
+  .carousel-ui {
+    bottom: 4rem;
+  }
+}
+
+/* Accessibilité : supprime animations et transitions pour les personnes sensibles au mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+ 14. AJOUTS TP3 : MENU DÉROULANT, GALERIE, TITRE ANIMÉ
+ ===================================================================== */
+/* Menu déroulant à 2 niveaux : HTML/CSS pur, utilisable au clavier */
+.has-sub {
+  position: relative;
+}
+
+/* Petite flèche qui pivote de 180° quand le sous-menu est ouvert */
+.caret {
+  font-size: .75rem;
+  transition: transform .25s var(--ease);
+}
+
+.has-sub:hover .caret,
+.has-sub:focus-within .caret {
+  transform: rotate(180deg);
+}
+
+/* Sous-menu : caché par défaut (opacity + visibility), positionné sous le parent */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 70;
+  min-width: 220px;
+  list-style: none;
+  margin: 0;
+  padding: .5rem;
+  background: #1c2238;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .25s var(--ease), visibility .2s;
+}
+
+/* « Pont » invisible de 10px : évite que le menu se ferme quand la souris traverse l'espace */
+.submenu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+
+/* Affichage au survol (:hover) ou au focus clavier (:focus-within) */
+.has-sub:hover > .submenu,
+.has-sub:focus-within > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Liens du sous-menu : décalage vers la droite au survol */
+.submenu a {
+  display: block;
+  padding: .7rem 1rem;
+  color: #e6e9f5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .92rem;
+  border-radius: 8px;
+  transition: background .2s, padding-left .2s;
+}
+
+.submenu a:hover,
+.submenu a:focus-visible {
+  background: var(--primary);
+  color: #fff;
+  padding-left: 1.3rem;
+}
+
+/* Des visuels d’ambiance illustratifs pour découvrir les univers de la plateforme. */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.2rem auto 0;
+}
+
+.gallery figure {
+  margin: 0;
+  text-align: center;
+}
+
+.gallery img {
+  display: block;
+  width: 220px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .18);
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+
+.gallery figure:hover img {
+  transform: scale(1.18);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, .3);
+}
+
+.gallery figcaption {
+  margin-top: .6rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Titre animé : bascule de -3° à +3° et passe du bleu au rouge, en boucle aller-retour (alternate) */
+.title-anim {
+  animation: tilt-color 3s ease-in-out infinite alternate;
+}
+/*Moments forts*/ 
+@keyframes tilt-color {
+  from {
+    color: #1d4ed8;
+    transform: rotate(-3deg);
+  }
+  to {
+    color: #dc2626;
+    transform: rotate(3deg);
+  }
+}
+
+/* Mobile : le sous-menu s'affiche à la suite du parent (plus de survol sur téléphone) */
+@media (max-width: 820px) {
+  .submenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: 0;
+    background: rgba(255, 255, 255, .05);
+    box-shadow: none;
+    margin: 0 0 .4rem 1rem;
+  }
+  .submenu::before {
+    display: none;
+  }
+  .caret {
+    display: none;
+  }
+  .gallery img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* =====================================================================
+ 15. THÈME CLAIR + ICÔNES
+ Cette section SURCHARGE le thème sombre d'origine : elle vient plus tard
+ dans le fichier, donc à spécificité égale elle l'emporte.
+ ===================================================================== */
+/* Icônes SVG : trait de la couleur du texte (currentColor), pas de remplissage */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -.18em;
+}
+
+.card-meta li,
+.tc-meta li,
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.card-meta .icon {
+  color: var(--primary);
+}
+
+.card-emoji .icon,
+.slide-art .icon,
+.detail-cover .icon {
+  stroke-width: 1.5;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25));
+}
+
+.feature-icon {
+  color: var(--primary);
+}
+
+.empty-icon .icon,
+.success-icon .icon {
+  stroke-width: 1.6;
+}
+
+.empty-icon {
+  color: var(--primary);
+}
+
+.success-icon {
+  color: var(--ok);
+}
+
+.caret .icon {
+  width: .9em;
+  height: .9em;
+}
+
+.car-btn .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* Fond de page : deux halos de couleur radiaux, fixes pendant le défilement */
+body {
+  background: radial-gradient(800px 420px at 90% -5%, rgba(124, 92, 255, .14), transparent 60%), radial-gradient(700px 420px at -5% 30%, rgba(255, 77, 141, .08), transparent 60%), var(--bg);
+  background-attachment: fixed;
+}
+
+/* En-tête blanc (remplace l'en-tête sombre de la section 3) */
+.site-header {
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
+  backdrop-filter: blur(14px);
+}
+
+.nav-link {
+  color: #334155;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: #f1eeff;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--primary);
+}
+
+.nav-toggle {
+  border-color: #cbd5e1;
+}
+
+.nav-toggle span {
+  background: var(--ink);
+}
+
+.submenu {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.submenu a {
+  color: #334155;
+}
+
+.logo-img {
+  height: 42px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+}
+
+/* voir les détails */
+.btn-primary {
+  background: linear-gradient(135deg, #7c5cff, #ff4d8d);
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(124, 92, 255, .35);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+/* Cartes : halo violet au survol */
+.card:hover,
+.card:focus-within {
+  box-shadow: 0 0 0 1px rgba(124, 92, 255, .35), 0 22px 44px rgba(124, 92, 255, .22);
+}
+
+/* Décoration sphérique retirée pour conserver une bannière sobre. */
+.hero {
+  isolation: isolate;
+}
+
+/* Rangée défilante « À venir » : flex horizontal avec scroll-snap (accroche au défilement) */
+#upcoming-grid {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  padding: .5rem .2rem 1.4rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #7c5cff transparent;
+}
+
+#upcoming-grid > * {
+  flex: 0 0 min(300px, 80%);
+  scroll-snap-align: start;
+}
+
+#upcoming-grid .card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Mobile : logo plus petit et menu blanc */
+@media (max-width: 820px) {
+  .logo-img {
+    height: 36px;
+    max-width: 128px;
+  }
+  .main-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* =====================================================================
+ 16. PIED DE PAGE : CARTE FLOTTANTE
+ ===================================================================== */
+/* Conteneur du pied de page */
+.site-footer {
+  margin-top: 3rem;
+  padding: 0 0 2.5rem;
+  color: var(--muted);
+}
+
+/* Grande carte arrondie en grille : panneau de marque (340px) + colonnes de liens */
+.footer-card {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .1);
+  overflow: hidden;
+}
+
+/* Panneau gauche : logo, description et bouton de réinitialisation */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2.2rem;
+  background: linear-gradient(160deg, #efeaff, #ffe8f1);
+}
+
+.logo-img-footer {
+  height: 64px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.footer-brand p {
+  color: #475569;
+}
+
+.footer-brand .footer-note {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* Bouton qui ressemble à un lien (« Réinitialiser la démo ») */
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-footer .link-btn {
+  margin-top: auto;
+  padding: .55rem 1rem;
+  border: 1px solid #d9d4ff;
+  border-radius: 999px;
+  background: #fff;
+  color: #4527d6;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: border-color .2s, background .2s;
+}
+
+.site-footer .link-btn:hover {
+  border-color: var(--primary);
+  background: #f3f0ff;
+}
+
+/* Colonnes de liens : 3 colonnes */
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 2rem;
+  align-content: start;
+  padding: 2.2rem;
+}
+
+.site-footer h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .6rem;
+}
+
+.site-footer li {
+  font-size: .95rem;
+}
+
+/* Liens : mêmes couleurs visités ou non (états :link / :visited / :hover conservés) */
+.site-footer a:link {
+  color: #475569;
+  text-decoration: none;
+}
+
+.site-footer a:visited {
+  color: #475569;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Coordonnées avec icônes */
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+}
+
+.footer-contact .icon {
+  color: var(--primary);
+  margin-top: .2rem;
+}
+
+/* Tablette : la carte passe sur 1 colonne, les liens sur 2 */
+@media (max-width: 900px) {
+  .footer-card {
+    grid-template-columns: 1fr;
+  }
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile : liens sur 1 colonne, marges réduites */
+@media (max-width: 560px) {
+  .footer-cols {
+    grid-template-columns: 1fr;
+  }
+  .footer-brand,
+  .footer-cols {
+    padding: 1.6rem;
+  }
+}
+
+/* =====================================================================
+ 13. IMPRESSION DU BILLET
+ Quand le JS ajoute la classe « print-mode » au body, seul le billet s'imprime.
+ ===================================================================== */
+@media print {
+  /* Fond blanc pour l'impression */
+  body.print-mode {
+    background: #fff;
+  }
+  /* On cache tout sauf la modale */
+  body.print-mode > *:not(.modal-backdrop) {
+    display: none !important;
+  }
+  /* La modale n'est plus centrée ni fixe : elle prend la page */
+  body.print-mode .modal-backdrop {
+    position: static;
+    display: block;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+  body.print-mode .modal {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    animation: none;
+    border-radius: 0;
+  }
+  /* On cache les boutons et la croix de fermeture */
+  body.print-mode .no-print,
+  body.print-mode .modal-close {
+    display: none !important;
+  }
+  /* Bordure autour du billet, sans coupure de page au milieu */
+  body.print-mode .ticket {
+    border: 2px solid #0f172a;
+    break-inside: avoid;
+  }
+}
+
+/* =====================================================================
+ AJOUTS : CRÉDITS PHOTOS, CARTES STYLE BILLETTERIE, FILTRES RAPIDES
+ ===================================================================== */
+/* Crédit des photos libres (Openverse / Wikimedia Commons) : petite étiquette sur l'image */
+.photo-credit {
+  position: absolute;
+  left: .65rem;
+  bottom: .65rem;
+  z-index: 1;
+  max-width: 62%;
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(15,23,42,.62);
+  font-size: .62rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(8px);
+}
+
+.detail-cover .photo-credit {
+  left: 1rem;
+  right: auto;
+  bottom: 1rem;
+  max-width: 75%;
+  font-size: .7rem;
+  padding: .25rem .65rem;
+}
+
+/* Cartes style billetterie : la grille passe à 300px minimum par colonne */
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* Image de la carte au format 16/10 (aspect-ratio) et badges d'origine masqués */
+.card-ev .card-cover {
+  aspect-ratio: 16 / 10;
+  height: auto;
+}
+
+.card-ev .card-badges {
+  display: none;
+}
+
+/* Pastille de date en haut à gauche (style calendrier) : jour de la semaine, numéro, mois */
+.date-chip {
+  position: absolute;
+  top: .85rem;
+  left: .85rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  min-height: 76px;
+  padding: .38rem .35rem .42rem;
+  background: rgba(255,255,255,.97);
+  color: var(--ink);
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 10px;
+  text-align: center;
+  line-height: 1;
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(15,23,42,.18);
+}
+
+/* Bandeau du jour de la semaine : marges négatives pour toucher les bords de la pastille */
+.date-chip .date-weekday {
+  width: calc(100% + .7rem);
+  margin: -.38rem -.35rem .28rem;
+  padding: .28rem .2rem .22rem;
+  background: #eef2ff;
+  color: #475569;
+  font-size: .57rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.date-chip b {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.date-chip .date-month {
+  margin-top: .18rem;
+  color: var(--primary);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Badge de statut en haut à droite : en cours (vert), dernières places (orange), complet / passé (rouge) */
+.status-badge {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 2;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 800;

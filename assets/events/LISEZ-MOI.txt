@@ -1,0 +1,23 @@
+Déposez ici UNE photo par événement, avec exactement ces noms :
+
+ 1  sapri-2026.jpg                  SAPRI 2026 (Parc des Expositions du Kram)
+ 2  jtc-theatre.jpg                 Journées Théâtrales de Carthage
+ 3  tunisia-art-fair.jpg            Tunisia Art Fair 2026
+ 4  symposium-arts-sousse.jpg       Symposium international des arts
+ 5  jcc-cinema.jpg                  Journées Cinématographiques de Carthage
+ 6  dar-deco.jpg                    DAR DECO
+ 7  conference-finance-sousse.jpg   Conférence TSFS (Sousse)
+ 8  foire-tapis.jpg                 Foire du Tapis et des Tissages
+ 9  nuit-malouf.jpg                 Nuit du Malouf (fictif)
+10  atelier-web.jpg                 Atelier développement web (fictif)
+11  hackathon.jpg                   Hackathon 24 h (fictif)
+12  futsal-monastir.jpg             Tournoi de futsal (fictif)
+13  atelier-photo-medina.jpg        Atelier photo Médina de Sousse (fictif)
+14  festival-electro.jpg            Festival électronique (fictif)
+15  forum-carrieres.jpg             Forum Carrières & Orientation (fictif)
+
+Conseils : format paysage (ratio ~ 12:7, ex. 1440x840), moins de 300 Ko,
+.jpg ou .webp. Sources : photos de la page officielle de l'événement
+(avec autorisation), vos propres photos, ou Unsplash / Pexels (libres).
+Si vous utilisez un autre format (.webp), changez l'extension dans
+EVENT_PHOTOS (js/data.js).
